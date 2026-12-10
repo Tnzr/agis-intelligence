@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentProps, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Activity, ArrowDown, ArrowUpRight, BookOpen, CircleHelp, Globe2, LayoutGrid, Mail, MapPin, Network, Plus, Search, Sprout } from 'lucide-react'
+import { Activity, ArrowDown, ArrowUpRight, BookOpen, Calculator, CircleHelp, Globe2, LayoutGrid, Mail, MapPin, Network, Plus, Search, Sprout } from 'lucide-react'
 import { CoverageStats, number } from './CoverageStats.tsx'
 import { Pilot, contact } from './Pilot.tsx'
 import { WeatherPanel } from './WeatherPanel.tsx'
@@ -14,6 +14,7 @@ const NodeView = lazy(() => import('./NodeView.tsx').then(module => ({ default: 
 const ImpactView = lazy(() => import('./Impact.tsx').then(module => ({ default: module.ImpactView })))
 const NetworkView = lazy(() => import('./Impact.tsx').then(module => ({ default: module.NetworkView })))
 const LearnView = lazy(() => import('./Learn.tsx').then(module => ({ default: module.LearnView })))
+const ProfitabilityView = lazy(() => import('./Profitability.tsx').then(module => ({ default: module.ProfitabilityView })))
 const firmware = 'https://github.com/Tnzr/AGIS'
 
 const tabs = [
@@ -21,6 +22,7 @@ const tabs = [
   { id: 'telemetry', text: 'Telemetry', icon: Activity },
   { id: 'network', text: 'Network', icon: Network },
   { id: 'impact', text: 'Impact', icon: Sprout },
+  { id: 'profitability', text: 'Profitability', icon: Calculator },
   { id: 'learn', text: 'Learn', icon: BookOpen },
 ] as const
 type Tab = typeof tabs[number]['id']
@@ -181,7 +183,7 @@ function App() {
         </section>
         <Pilot />
       </> : <Suspense fallback={<p className="view-loading" role="status">Loading view…</p>}>
-        {tab === 'telemetry' ? <NodeView /> : tab === 'network' ? <NetworkView /> : tab === 'learn' ? <LearnView /> : <><ImpactView units={units} /><Pilot /></>}
+        {tab === 'telemetry' ? <NodeView /> : tab === 'network' ? <NetworkView /> : tab === 'learn' ? <LearnView /> : tab === 'profitability' ? <ProfitabilityView /> : <><ImpactView units={units} /><Pilot /></>}
       </Suspense>}
     </main>
     <footer><div className="shell footer-shell"><span>Open-source · <a href={firmware} target="_blank" rel="noopener noreferrer">github.com/Tnzr/AGIS</a></span><div className="footer-links"><a href="https://pioneerinnovations.org" target="_blank" rel="noopener noreferrer">Pioneer Innovations Collective <ArrowUpRight size={14} /></a><a href={contact}>Contact us <Mail size={14} /></a></div></div></footer>

@@ -139,6 +139,36 @@ td:first-child,th:first-child{text-align:left}
 .weather-progress{margin-top:8px}
 .weather-pending{opacity:.44}
 .weather-skeleton{height:104px;margin-top:12px;border-radius:8px;background:var(--wash)}
+.profitability-card .panel-heading{align-items:flex-start}
+.profit-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
+.calc-inputs{display:grid;gap:12px}
+.calc-group{border:1px solid var(--line);border-radius:10px;padding:12px;margin:0;background:#f8faf5}
+.calc-group legend{padding:0 5px;color:var(--green);font-size:12px;font-weight:750}
+.calc-group>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.calc-input{display:grid;gap:4px}
+.calc-input span{font-size:11px;font-weight:700;color:var(--muted);line-height:1.2}
+.calc-input small{display:block;font-size:10px;font-weight:550;color:#728073}
+.calc-input input,.crop-table input{width:100%;min-width:0;border:1px solid var(--line);border-radius:7px;background:white;padding:7px;font-size:13px}
+.calc-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.calc-results article{display:flex;align-items:flex-start;gap:11px;padding:15px;background:#f7f9f4;border:1px solid var(--line);border-radius:9px}
+.calc-results strong{display:block;font-size:clamp(20px,2.1vw,29px);line-height:1.17;letter-spacing:-.045em;overflow-wrap:anywhere}
+.calc-results p{font-size:11px;margin-top:4px}
+.crop-panel{margin-top:18px;border:1px solid var(--line);border-radius:11px;padding:15px;background:#fbfdfa}
+.crop-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.crop-heading h3{margin:5px 0;font-size:20px}
+.crop-heading p{font-size:13px}
+.crop-table-wrap{margin-top:10px}
+.crop-table{min-width:900px}
+.crop-table input{display:inline-block;width:66px;padding:5px;margin-right:4px;text-align:right}
+.crop-table th{font-weight:750;color:var(--ink)}
+.crop-table td:last-child,.crop-table th:last-child{font-weight:750}
+.economics-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.economics-summary>div{padding:15px;border-radius:9px;background:var(--wash);border:1px solid #dce8d3}
+.economics-summary span,.economics-summary small{display:block}
+.economics-summary span{font-size:12px;color:var(--muted);font-weight:650}
+.economics-summary strong{display:block;font-size:clamp(21px,2.4vw,32px);letter-spacing:-.045em;margin:3px 0}
+.economics-summary strong.loss{color:#9b342d}
+.economics-summary small{font-size:11px;color:var(--muted);line-height:1.45}
 .badge i.spinner{width:10px;height:10px;background:none;border:1.5px solid currentColor;border-right-color:transparent;animation:weather-spin .8s linear infinite}
 @keyframes weather-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.badge i.spinner{animation:none}}
@@ -147,8 +177,8 @@ footer{background:white;border-top:1px solid var(--line)}
 .sr-only,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .skip:focus{position:absolute;top:8px;left:8px;padding:8px;background:white;z-index:6}
 @media(max-width:1000px){.shell{padding-inline:24px}.hero{padding-inline:25px}.stat{padding:11px}.stat .icon-chip{width:30px;height:30px}.coverage-heading p{max-width:400px}}
-@media(max-width:760px){.nav-shell{flex-wrap:wrap;gap:8px;padding-top:9px;padding-bottom:8px}.source-link{margin-left:auto}nav{order:3;width:100%;justify-content:space-between;gap:3px}nav button{padding-inline:7px}.shell{padding-inline:16px}.main{padding-top:16px}.hero{min-height:295px}.hero-content{width:68%}.hero-art{width:50%;right:-4%}.desktop-break{display:none}.coverage-heading{align-items:flex-start;flex-direction:column;gap:10px}.stat-grid,.impact-grid,.mesh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.explore-grid{grid-template-columns:1fr}.signal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mesh-grid li:nth-child(2) .mesh-arrow{display:none}}
-@media(max-width:480px){.shell{padding-inline:12px}.hero{display:block;min-height:0;padding:20px 17px 137px}.hero-content{width:100%}.hero-art{width:235px;height:138px;right:0;bottom:-2px}.hero p{font-size:14px;margin-bottom:14px}.coverage{margin-top:23px}.scenario-picker{width:100%}.scenario-picker button{flex:1;white-space:normal;padding-inline:6px}.scenario-picker strong{font-size:13px}.stat-grid{gap:7px}.stat{gap:7px;padding:8px}.stat .icon-chip{width:24px;height:24px}.stat .icon-chip svg{width:15px}.stat-label{font-size:11px}.stat p{font-size:10px}.map-card,.weather-card,.detail-card{padding:13px}.world-map{height:235px}.under-grid{align-items:flex-start;flex-direction:column;gap:2px}.signal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.impact-grid{grid-template-columns:1fr}.detail-card .panel-heading{flex-wrap:wrap}.panel-heading{gap:5px}.badge{font-size:10px}.footer-shell{flex-wrap:wrap;padding-block:10px}nav button{font-size:11px;gap:4px}nav svg{width:14px}.mesh-grid{gap:8px}.mesh-grid li{padding:9px}.mesh-arrow{display:none}}
+@media(max-width:760px){.nav-shell{flex-wrap:wrap;gap:8px;padding-top:9px;padding-bottom:8px}.source-link{margin-left:auto}nav{order:3;width:100%;justify-content:space-between;gap:3px}nav button{padding-inline:7px}.shell{padding-inline:16px}.main{padding-top:16px}.hero{min-height:295px}.hero-content{width:68%}.hero-art{width:50%;right:-4%}.desktop-break{display:none}.coverage-heading{align-items:flex-start;flex-direction:column;gap:10px}.stat-grid,.impact-grid,.mesh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.explore-grid,.profit-grid{grid-template-columns:1fr}.calc-group>div{grid-template-columns:repeat(2,minmax(0,1fr))}.signal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.economics-summary{grid-template-columns:1fr}.mesh-grid li:nth-child(2) .mesh-arrow{display:none}}
+@media(max-width:480px){.shell{padding-inline:12px}.hero{display:block;min-height:0;padding:20px 17px 137px}.hero-content{width:100%}.hero-art{width:235px;height:138px;right:0;bottom:-2px}.hero p{font-size:14px;margin-bottom:14px}.coverage{margin-top:23px}.scenario-picker{width:100%}.scenario-picker button{flex:1;white-space:normal;padding-inline:6px}.scenario-picker strong{font-size:13px}.stat-grid{gap:7px}.stat{gap:7px;padding:8px}.stat .icon-chip{width:24px;height:24px}.stat .icon-chip svg{width:15px}.stat-label{font-size:11px}.stat p{font-size:10px}.map-card,.weather-card,.detail-card{padding:13px}.world-map{height:235px}.under-grid{align-items:flex-start;flex-direction:column;gap:2px}.signal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.impact-grid,.calc-results,.calc-group>div{grid-template-columns:1fr}.detail-card .panel-heading{flex-wrap:wrap}.panel-heading{gap:5px}.badge{font-size:10px}.footer-shell{flex-wrap:wrap;padding-block:10px}nav button{font-size:11px;gap:4px}nav svg{width:14px}.mesh-grid{gap:8px}.mesh-grid li{padding:9px}.mesh-arrow{display:none}}
 @media(max-width:760px){
   .source-link,.footer-shell a,nav button,.site-select select,.search-form input,.search-form button,.search-results button,.hero-actions a,.pilot-actions a{min-height:44px}
   .site-select select{max-width:calc(100% - 23px);flex:1;font-size:16px}
