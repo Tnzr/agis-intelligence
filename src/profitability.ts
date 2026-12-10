@@ -60,13 +60,14 @@ export const defaultCrops: CropAssumption[] = [
 
 const positive = (value: number) => Number.isFinite(value) && value > 0 ? value : 0
 const nonnegative = (value: number) => Number.isFinite(value) && value > 0 ? value : 0
+const fitEpsilon = 1e-9
 
 function modulesAlong(room: number, module: number, aisle: number) {
   room = positive(room)
   module = positive(module)
   aisle = nonnegative(aisle)
   if (!room || !module) return 0
-  return Math.floor((room + aisle) / (module + aisle))
+  return Math.floor((room + aisle + fitEpsilon) / (module + aisle))
 }
 
 export function calculateProfitability(geometry: GeometryInputs, costs: CostInputs, crops: CropAssumption[]) {
@@ -80,7 +81,7 @@ export function calculateProfitability(geometry: GeometryInputs, costs: CostInpu
   const along = modulesAlong(roomLength, rackLength, nonnegative(geometry.aisleWidth))
   const rackCount = across * along
   const verticalSpace = Math.max(0, roomHeight - nonnegative(geometry.lowerClearance) - nonnegative(geometry.upperClearance))
-  const tiers = tierSpacing ? Math.floor(verticalSpace / tierSpacing) : 0
+  const tiers = tierSpacing ? Math.floor(verticalSpace / tierSpacing + fitEpsilon) : 0
   const rackArea = rackWidth * rackLength
   const growingArea = rackCount * tiers * rackArea
   const floorArea = roomWidth * roomLength

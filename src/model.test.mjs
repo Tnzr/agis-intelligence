@@ -124,6 +124,13 @@ test('profitability calculator derives rack layout, volume economics, and paybac
   assert.equal(result.paybackYears.toFixed(2), '1.07')
 })
 
+test('profitability counts racks and tiers at exact decimal fits', () => {
+  const exactLength = calculateProfitability({ ...defaultGeometry, roomLength: 5.6 }, defaultCosts, defaultCrops)
+  assert.equal(exactLength.along, 2)
+  const exactHeight = calculateProfitability({ ...defaultGeometry, roomHeight: 4.1 }, defaultCosts, defaultCrops)
+  assert.equal(exactHeight.tiers, 6)
+})
+
 test('profitability crop allocations normalize and unusable geometry does not produce area', () => {
   const doubled = defaultCrops.map(crop => ({ ...crop, allocation: crop.allocation * 2 }))
   const baseline = calculateProfitability(defaultGeometry, defaultCosts, defaultCrops)
