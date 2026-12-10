@@ -1,7 +1,7 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useMemo, type Dispatch, type ReactNode, type SetStateAction } from 'react'
 import { Boxes, Calculator, CircleAlert, DollarSign, Leaf, Ruler, TrendingUp } from 'lucide-react'
 import { dollars, number } from './CoverageStats.tsx'
-import { calculateProfitability, defaultCosts, defaultCrops, defaultGeometry, type CostInputs, type CropAssumption, type GeometryInputs } from './profitability.ts'
+import { calculateProfitability, type CostInputs, type CropAssumption, type GeometryInputs } from './profitability.ts'
 
 type NumberInputProps = {
   label: string
@@ -20,10 +20,14 @@ function InputGroup({ title, children }: { title: string; children: ReactNode })
   return <fieldset className="calc-group"><legend>{title}</legend><div>{children}</div></fieldset>
 }
 
-export function ProfitabilityView() {
-  const [geometry, setGeometry] = useState<GeometryInputs>(defaultGeometry)
-  const [costs, setCosts] = useState<CostInputs>(defaultCosts)
-  const [crops, setCrops] = useState<CropAssumption[]>(defaultCrops)
+export function ProfitabilityView({ geometry, setGeometry, costs, setCosts, crops, setCrops }: {
+  geometry: GeometryInputs
+  setGeometry: Dispatch<SetStateAction<GeometryInputs>>
+  costs: CostInputs
+  setCosts: Dispatch<SetStateAction<CostInputs>>
+  crops: CropAssumption[]
+  setCrops: Dispatch<SetStateAction<CropAssumption[]>>
+}) {
   const model = useMemo(() => calculateProfitability(geometry, costs, crops), [geometry, costs, crops])
   const allocationMismatch = Math.abs(model.allocationTotal - 100) > 0.01
 

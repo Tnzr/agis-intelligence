@@ -6,6 +6,7 @@ import { Pilot, contact } from './Pilot.tsx'
 import { WeatherPanel } from './WeatherPanel.tsx'
 import { addLocation, isLocationListChange, readLocations, saveSelection } from './locations.ts'
 import { sites, type Site } from './model.ts'
+import { defaultCosts, defaultCrops, defaultGeometry } from './profitability.ts'
 import { searchSites } from './weather.ts'
 import './styles.css'
 
@@ -107,6 +108,9 @@ function App() {
   const [scenario, setScenario] = useState(scenarios[1])
   const [locations, setLocations] = useState(readLocations)
   const [selectionVersion, setSelectionVersion] = useState(0)
+  const [profitabilityGeometry, setProfitabilityGeometry] = useState(defaultGeometry)
+  const [profitabilityCosts, setProfitabilityCosts] = useState(defaultCosts)
+  const [profitabilityCrops, setProfitabilityCrops] = useState(defaultCrops)
   const listedSites = [...sites, ...locations.custom]
   const active = listedSites.find(site => site.id === locations.selectedId) ?? sites[0]
   const units = scenario.units
@@ -183,7 +187,7 @@ function App() {
         </section>
         <Pilot />
       </> : <Suspense fallback={<p className="view-loading" role="status">Loading view…</p>}>
-        {tab === 'telemetry' ? <NodeView /> : tab === 'network' ? <NetworkView /> : tab === 'learn' ? <LearnView /> : tab === 'profitability' ? <ProfitabilityView /> : <><ImpactView units={units} /><Pilot /></>}
+        {tab === 'telemetry' ? <NodeView /> : tab === 'network' ? <NetworkView /> : tab === 'learn' ? <LearnView /> : tab === 'profitability' ? <ProfitabilityView geometry={profitabilityGeometry} setGeometry={setProfitabilityGeometry} costs={profitabilityCosts} setCosts={setProfitabilityCosts} crops={profitabilityCrops} setCrops={setProfitabilityCrops} /> : <><ImpactView units={units} /><Pilot /></>}
       </Suspense>}
     </main>
     <footer><div className="shell footer-shell"><span>Open-source · <a href={firmware} target="_blank" rel="noopener noreferrer">github.com/Tnzr/AGIS</a></span><div className="footer-links"><a href="https://pioneerinnovations.org" target="_blank" rel="noopener noreferrer">Pioneer Innovations Collective <ArrowUpRight size={14} /></a><a href={contact}>Contact us <Mail size={14} /></a></div></div></footer>
