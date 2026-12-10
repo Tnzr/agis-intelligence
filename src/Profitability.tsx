@@ -79,10 +79,10 @@ export function ProfitabilityView({ geometry, setGeometry, costs, setCosts, crop
       <div className="table-wrap crop-table-wrap"><table className="crop-table"><thead><tr><th>Crop</th><th>Allocation</th><th>Yield</th><th>Price</th><th>Variable cost</th><th>Harvest</th><th>Revenue</th><th>Margin</th></tr></thead><tbody>
         {model.cropResults.map((crop, index) => <tr key={crop.id}>
           <th>{crop.name}</th>
-          <td><label className="sr-only">{crop.name} allocation percent</label><input type="number" min="0" step="1" value={crop.allocation} onChange={event => cropSetter(index, 'allocation')(event.target.valueAsNumber || 0)} /> %</td>
-          <td><label className="sr-only">{crop.name} yield kg per square metre per year</label><input type="number" min="0" step="1" value={crop.yieldPerM2} onChange={event => cropSetter(index, 'yieldPerM2')(event.target.valueAsNumber || 0)} /> kg/m²·yr</td>
-          <td><label className="sr-only">{crop.name} price dollars per kg</label><input type="number" min="0" step="0.1" value={crop.pricePerKg} onChange={event => cropSetter(index, 'pricePerKg')(event.target.valueAsNumber || 0)} /> $/kg</td>
-          <td><label className="sr-only">{crop.name} variable cost dollars per kg</label><input type="number" min="0" step="0.1" value={crop.costPerKg} onChange={event => cropSetter(index, 'costPerKg')(event.target.valueAsNumber || 0)} /> $/kg</td>
+          <td><input aria-label={`${crop.name} allocation percent`} type="number" min="0" step="1" value={crop.allocation} onChange={event => cropSetter(index, 'allocation')(event.target.valueAsNumber || 0)} /> %</td>
+          <td><input aria-label={`${crop.name} yield kg per square metre per year`} type="number" min="0" step="1" value={crop.yieldPerM2} onChange={event => cropSetter(index, 'yieldPerM2')(event.target.valueAsNumber || 0)} /> kg/m²·yr</td>
+          <td><input aria-label={`${crop.name} price dollars per kg`} type="number" min="0" step="0.1" value={crop.pricePerKg} onChange={event => cropSetter(index, 'pricePerKg')(event.target.valueAsNumber || 0)} /> $/kg</td>
+          <td><input aria-label={`${crop.name} variable cost dollars per kg`} type="number" min="0" step="0.1" value={crop.costPerKg} onChange={event => cropSetter(index, 'costPerKg')(event.target.valueAsNumber || 0)} /> $/kg</td>
           <td>{number(crop.harvestKg)} kg/yr</td><td>{dollars(crop.revenue)}</td><td>{dollars(crop.margin)}</td>
         </tr>)}
       </tbody></table></div>
