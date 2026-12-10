@@ -4,6 +4,7 @@ import test from 'node:test'
 import { onLand } from './land.ts'
 import { addLocation, nearestSite, readLocations } from './locations.ts'
 import { coverage, demand, parseFrame, pumpMinutes, sampleWeather, simulateFrame, sites } from './model.ts'
+import { calculateProfitability, defaultCosts, defaultCrops, defaultGeometry } from './profitability.ts'
 
 test('fallback provides thirty historical days and seven forecast days', () => {
   const weather = sampleWeather(sites[0], new Date('2025-07-01T00:00:00Z'))
@@ -105,4 +106,40 @@ test('bundled land polygons distinguish a city from an open-ocean pin', () => {
   const land = JSON.parse(readFileSync(new URL('../public/world-land.json', import.meta.url), 'utf8'))
   assert.equal(onLand(6.25, -75.56, land), true)
   assert.equal(onLand(-0.25, 90.71, land), false)
+})
+
+test('profitability calculator derives rack layout, volume economics, and payback', () => {
+  const result = calculateProfitability(defaultGeometry, defaultCosts, defaultCrops)
+  assert.equal(result.across, 5)
+  assert.equal(result.along, 2)
+  assert.equal(result.rackCount, 10)
+  assert.equal(result.tiers, 5)
+  assert.equal(result.growingArea, 144)
+  assert.equal(result.volume, 320)
+  assert.equal(result.capex, 7750)
+  assert.equal(result.revenue, 16632)
+  assert.equal(result.operatingCost.toFixed(1), '9421.1')
+  assert.equal(result.operatingProfit.toFixed(1), '7210.9')
+  assert.equal(result.profitPerM3.toFixed(2), '22.53')
+  assert.equal(result.paybackYears.toFixed(2), '1.07')
+})
+
+test('profitability counts racks and tiers at exact decimal fits', () => {
+  const exactLength = calculateProfitability({ ...defaultGeometry, roomLength: 5.6 }, defaultCosts, defaultCrops)
+  assert.equal(exactLength.along, 2)
+  const exactHeight = calculateProfitability({ ...defaultGeometry, roomHeight: 4.1 }, defaultCosts, defaultCrops)
+  assert.equal(exactHeight.tiers, 6)
+})
+
+test('profitability crop allocations normalize and unusable geometry does not produce area', () => {
+  const doubled = defaultCrops.map(crop => ({ ...crop, allocation: crop.allocation * 2 }))
+  const baseline = calculateProfitability(defaultGeometry, defaultCosts, defaultCrops)
+  const normalized = calculateProfitability(defaultGeometry, defaultCosts, doubled)
+  assert.equal(normalized.revenue, baseline.revenue)
+
+  const narrow = calculateProfitability({ ...defaultGeometry, roomWidth: 0.5 }, defaultCosts, defaultCrops)
+  assert.equal(narrow.rackCount, 0)
+  assert.equal(narrow.growingArea, 0)
+  assert.equal(narrow.revenue, 0)
+  assert.equal(narrow.operatingProfit, -narrow.energyCost - narrow.maintenanceCost)
 })

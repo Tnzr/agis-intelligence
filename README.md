@@ -16,6 +16,10 @@ Deploy the contents of `dist/` with any static web host. No backend, accounts, k
 
 The [Learn tutorial](https://agis.pioneerinnovations.org/#learn) walks through hardware, control, telemetry, weather and the scenario model. It is also available at `/#learn` locally; the included server supports direct navigation to `/learn`.
 
+## Profitability calculator
+
+The Profitability view models vertical hydroponic rack economics from room width, length, and height. Editable inputs cover rack dimensions, aisle spacing, vertical tier spacing, clearances, installation costs, operating costs, and per-crop allocation, yield, price, and variable cost. Outputs include rack and tier counts, growing area, room volume, growing-area intensity, annual revenue, operating cost, operating profit per cubic metre and floor area, installation cost, and simple payback. All installation, operating, and crop numbers are editable modeled estimates for scenario exploration, not field-validated quotations or agronomic recommendations.
+
 ## Weather and irrigation
 
 The weather view requests 30 modeled historical days and 7 forecast days (including the current local date) from [Open-Meteo](https://open-meteo.com/). The browser reuses a cached response for an hour and may fall back to cached data under 24 hours old when the API is unreachable. FAO reference ET₀ × 0.75 crop coefficient × 0.85 greenhouse factor ÷ 0.90 irrigation efficiency estimates L/m²/day. Outdoor rain is reported but not deducted from covered crops. Runtime is based on a 100 m² greenhouse and 12 L/min pump. All schedules are illustrative and never sent to a node.
