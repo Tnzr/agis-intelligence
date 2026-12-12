@@ -24,7 +24,29 @@ const researchSystem = [
   'Use realistic agronomic estimates. No markdown, no explanation.',
 ].join(' ')
 
+const researchLog = new Map()
+const RESEARCH_LIMIT = 10
+const RESEARCH_WINDOW = 60 * 60 * 1000
+
+function researchAllowed(ip) {
+  const now = Date.now()
+  const entries = (researchLog.get(ip) ?? []).filter(time => now - time < RESEARCH_WINDOW)
+  if (entries.length >= RESEARCH_LIMIT) {
+    researchLog.set(ip, entries)
+    return false
+  }
+  entries.push(now)
+  researchLog.set(ip, entries)
+  if (researchLog.size > 5000) researchLog.clear()
+  return true
+}
+
 async function cropResearch(request, response) {
+  const ip = request.socket.remoteAddress ?? 'unknown'
+  if (!researchAllowed(ip)) {
+    response.writeHead(429, { 'Content-Type': 'text/plain' }).end('Too many research requests. Try again later or add the crop manually.')
+    return
+  }
   const key = process.env.DEEPSEEK_API_KEY
   if (!key) {
     response.writeHead(503, { 'Content-Type': 'text/plain' }).end('Crop research is not configured on this server.')

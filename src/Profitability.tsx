@@ -91,7 +91,7 @@ function CropAdder({ crops, setCrops }: {
       <Search size={16} />
       <input id="crop-search" placeholder="Add any crop — type to search the catalog" value={query} autoComplete="off"
         onChange={event => { setQuery(event.target.value); setOpen(true); setStatus('') }}
-        onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 180)} />
+        onFocus={() => setOpen(true)} onBlur={event => { if (!event.currentTarget.form?.parentElement?.contains(event.relatedTarget as Node)) setOpen(false) }} />
       {query.trim() && !exact
         ? <button type="submit" disabled={busy}><Sparkles size={13} /> {busy ? 'Researching…' : 'Research with AI'}</button>
         : <button type="submit" disabled={!exact || busy}>Add</button>}
@@ -207,7 +207,7 @@ export function ProfitabilityView({ geometry, setGeometry, costs, setCosts, crop
 
     <div className="crop-panel suitability-panel">
       <div className="crop-heading"><div><div className="eyebrow"><MapIcon size={16} /> Suitability simulation</div><h3>Where this crop mix fits</h3><p>A coarse world map of where the selected crops could grow in the open field versus inside a protective greenhouse, based only on temperature bands.</p></div></div>
-      <SuitabilityMap crops={crops.filter((crop): crop is ManagedCrop & { tempMin: number; tempMax: number } => typeof crop.tempMin === 'number' && typeof crop.tempMax === 'number')} />
+      <SuitabilityMap crops={crops.filter((crop): crop is ManagedCrop & { tempMin: number; tempMax: number } => crop.allocation > 0 && typeof crop.tempMin === 'number' && typeof crop.tempMax === 'number')} />
     </div>
 
     <div className="economics-summary">

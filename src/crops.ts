@@ -52,7 +52,6 @@ export function findCrop(name: string): CatalogCrop | undefined {
   const normalized = name.trim().toLowerCase()
   if (!normalized) return undefined
   return catalog.find(crop => crop.id === normalized || crop.name.toLowerCase() === normalized)
-    ?? catalog.find(crop => crop.name.toLowerCase().includes(normalized) || normalized.includes(crop.name.toLowerCase()))
 }
 
 export function searchCatalog(query: string, limit = 8): CatalogCrop[] {

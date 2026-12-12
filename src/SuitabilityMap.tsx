@@ -3,6 +3,7 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { CircleAlert } from 'lucide-react'
 import { portfolioSuitability, type CatalogCrop } from './crops.ts'
+import { onLand, type Land } from './land.ts'
 
 type Mode = 'open-field' | 'greenhouse'
 
@@ -18,6 +19,8 @@ export function SuitabilityMap({ crops }: { crops: { tempMin: number; tempMax: n
   const map = useRef<L.Map>(null)
   const grid = useRef<L.LayerGroup>(null)
   const [mode, setMode] = useState<Mode>('greenhouse')
+  const land = useRef<Land | undefined>(undefined)
+  const [, setLandVersion] = useState(0)
 
   useEffect(() => {
     if (!container.current) return
@@ -30,8 +33,10 @@ export function SuitabilityMap({ crops }: { crops: { tempMin: number; tempMax: n
     }).addTo(instance)
     fetch('/world-land.json')
       .then(response => response.ok ? response.json() : Promise.reject(new Error('land unavailable')))
-      .then(land => {
-        L.geoJSON(land, {
+      .then((landData: Land) => {
+        land.current = landData
+        setLandVersion(version => version + 1)
+        L.geoJSON(landData, {
           attribution: '<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>',
           interactive: false,
           style: { color: '#c3cdb9', fillColor: '#f2f4ec', weight: 0.6, fillOpacity: 1 },
@@ -56,11 +61,11 @@ export function SuitabilityMap({ crops }: { crops: { tempMin: number; tempMax: n
     for (let lat = -56; lat <= 72; lat += 4) {
       for (let lon = -180; lon < 180; lon += 4) {
         const score = portfolioSuitability(crops, lat, mode === 'greenhouse')
-        if (score > 0.02) result.push({ lat, lon, score })
+        if (score > 0.02 && (!land.current || onLand(lat + 0.5, lon + 2, land.current))) result.push({ lat, lon, score })
       }
     }
     return result
-  }, [crops, mode])
+  }, [crops, mode, land.current])
 
   useEffect(() => {
     const group = grid.current
