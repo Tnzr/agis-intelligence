@@ -19,15 +19,17 @@ export const climates: Climate[] = [
   { id: 'cool', name: 'Cool / highland', meanTemp: 12, swing: 6, scarcityBase: 1.25, note: 'Short outdoor season lifts modeled scarcity for warm-season crops.' },
 ]
 
-// How well a crop's optimal range overlaps the climate's modeled seasonal
-// temperature band. 1 = fully inside the band all year, 0 = no overlap.
+// Fraction of the climate's modeled seasonal temperature band that falls
+// inside the crop's optimal range: 1 means the climate stays within the
+// crop's optimum year-round, 0 means it never does. A floor of 0.2 reflects
+// that greenhouse climate control makes even a poor outdoor match partially
+// workable, at rising energy cost.
 export function climateSuitability(crop: CatalogCrop, climate: Climate): number {
   const low = climate.meanTemp - climate.swing
   const high = climate.meanTemp + climate.swing
-  const overlap = Math.min(high, crop.tempMax) - Math.max(low, crop.tempMin)
-  const cropRange = Math.max(crop.tempMax - crop.tempMin, 1)
-  const raw = overlap / cropRange
-  const suitability = Math.max(0, Math.min(1, 0.25 + raw))
+  const overlap = Math.max(0, Math.min(high, crop.tempMax) - Math.max(low, crop.tempMin))
+  const bandWidth = Math.max(high - low, 1)
+  const suitability = Math.max(0, Math.min(1, 0.2 + 0.8 * (overlap / bandWidth)))
   return Number(suitability.toFixed(2))
 }
 
