@@ -1,6 +1,6 @@
 # AGIS Technical Whitepaper
 
-**Bryan Garcia Rodriguez · Pioneer Innovations Collective LLC · 2026-11-26**
+**Bryan Garcia Rodriguez · Pioneer Innovations Collective LLC · 2026-12-12**
 
 Scope: the ESP32 firmware and hardware in `Tnzr/AGIS` and the intelligence
 demo in `Tnzr/agis-intelligence`. This document describes what the code does
@@ -105,14 +105,50 @@ output; no pilot observations exist. The README states this per section.
   in the browser only.
 - No personal data is collected anywhere in the system.
 
-## 5. What a pilot adds
+## 5. Ecosystem vision: hardware-agnostic hubs and market intelligence
+
+Status: future exploration. Nothing in this section has been built, tested, or
+deployed. The detailed vision, safeguards, and adoption gates are in
+`vision-and-market-exploration.md`.
+
+The long-term architecture is intended to be modular and ecosystem-independent
+rather than tied to one board vendor. ESP32 or Arduino-class microcontrollers
+would act as deterministic sensor/actuator hubs; Raspberry Pi Zero/4, Jetson
+Nano, or repurposed computers could act as site edge or compute hubs. The
+current firmware is ESP32-only, depends on the Arduino framework and Espressif
+toolchain, and has no non-ESP32 port, so ecosystem independence is a design
+goal rather than a verified property.
+
+Before scaled AGIS hardware production, the intended integration path is to
+connect with existing greenhouse technologies: climate controllers,
+fertigation/dosing equipment, pulse and 4-20 mA flow meters, 1-Wire and SDI-12
+sensors, Modbus devices, and MQTT/HTTP endpoints. No adapter exists yet.
+
+A future greenhouse-local computing hub could be delivered as containerized
+services or a minimal Linux image on low-cost repurposed computers. Required
+properties would include offline-first operation, local authentication,
+backups, signed rollback-capable updates, watchdogs, graceful degradation, and
+multi-day outage tolerance. No container image, Linux image, hub deployment,
+or redundancy design exists. Any AI component remains speculative; no AI model
+exists and none is in the irrigation loop.
+
+A further long-term concept is localized, decentralized agricultural
+commodity-market intelligence: regional supply and demand, scarcity,
+import/shipping context, food-sovereignty priorities, and modeled
+crop-profitability rankings. This is not a current market or prediction
+system. Before any such feature could be offered, it would require consented
+field data, documented external price sources, aggregation thresholds, fairness
+and anti-over-planting review, human agronomic review, and jurisdiction-specific
+regulatory analysis.
+
+## 6. What a pilot adds
 
 Hardware flashing and bench validation of the integrated loop; flow meter
 calibration; uptime measurement under local power and connectivity
 conditions; then field comparison metering (Section 2 of
 `development-status.md`).
 
-## 6. Licensing
+## 7. Licensing
 
 Firmware, app, and web server code: MIT (`LICENSE`). PCB and schematic
 designs: CERN-OHL-P-2.0 (`LICENSE-HARDWARE`). The demo repo is private-source

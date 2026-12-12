@@ -2,7 +2,7 @@
 
 Diligence package for funders, grant reviewers, and pilot partners evaluating
 AGIS, the open-source greenhouse controller from Pioneer Innovations Collective LLC.
-**Author:** Bryan Garcia Rodriguez · **Updated:** 2026-11-26
+**Author:** Bryan Garcia Rodriguez · **Updated:** 2026-12-12
 
 This package is written for honesty over polish. Where something is modeled,
 proposed, or not yet measured, the document says so. Nothing here claims field
@@ -20,6 +20,7 @@ results AGIS does not have.
 | [funding-pipeline.md](funding-pipeline.md) | Grant and crowdfunding path: WFP Innovation Accelerator, DIV Fund, SBIR, open-hardware crowdfunding |
 | [licensing-and-ip.md](licensing-and-ip.md) | MIT software, CERN-OHL-P-2.0 hardware, and what openness means for a partner or funder |
 | [risks-and-open-questions.md](risks-and-open-questions.md) | Known gaps a diligence reviewer will ask about, stated plainly |
+| [vision-and-market-exploration.md](vision-and-market-exploration.md) | Mission, food-sovereignty vision, hardware-agnostic hub concept, and future regional commodity-market intelligence; all pre-pilot and unvalidated |
 
 ## Linked documents (maintained elsewhere)
 
@@ -42,6 +43,10 @@ results AGIS does not have.
   quotes or installed costs.
 - The WFP and DIV applications are drafted but deliberately held until a
   WFP-country pilot and real-world use exist.
+- The regional commodity-market, crop-profitability, hardware-agnostic, and
+  operating-system concepts in `vision-and-market-exploration.md` are future
+  exploration only: no market, live data network, AI model, non-ESP32 port,
+  container image, Linux image, or validated profitability ranking exists.
 
 ## Repositories
 
