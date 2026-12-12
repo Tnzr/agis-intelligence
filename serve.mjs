@@ -42,7 +42,8 @@ function researchAllowed(ip) {
 }
 
 async function cropResearch(request, response) {
-  const ip = request.socket.remoteAddress ?? 'unknown'
+  const forwarded = String(request.headers['fly-client-ip'] ?? request.headers['x-forwarded-for'] ?? '')
+  const ip = forwarded.split(',')[0].trim() || request.socket.remoteAddress || 'unknown'
   if (!researchAllowed(ip)) {
     response.writeHead(429, { 'Content-Type': 'text/plain' }).end('Too many research requests. Try again later or add the crop manually.')
     return

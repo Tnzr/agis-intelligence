@@ -61,7 +61,12 @@ export function SuitabilityMap({ crops }: { crops: { tempMin: number; tempMax: n
     for (let lat = -56; lat <= 72; lat += 4) {
       for (let lon = -180; lon < 180; lon += 4) {
         const score = portfolioSuitability(crops, lat, mode === 'greenhouse')
-        if (score > 0.02 && (!land.current || onLand(lat + 0.5, lon + 2, land.current))) result.push({ lat, lon, score })
+        if (score <= 0.02) continue
+        if (land.current) {
+          const samples = [[lat, lon + 2], [lat - 1, lon + 1], [lat + 1, lon + 3], [lat - 1, lon + 3], [lat + 1, lon + 1]]
+          if (!samples.some(([sampleLat, sampleLon]) => onLand(sampleLat, sampleLon, land.current!))) continue
+        }
+        result.push({ lat, lon, score })
       }
     }
     return result
