@@ -143,3 +143,19 @@ test('profitability crop allocations normalize and unusable geometry does not pr
   assert.equal(narrow.revenue, 0)
   assert.equal(narrow.operatingProfit, -narrow.energyCost - narrow.maintenanceCost)
 })
+
+test('market model ranks crops with suitability and scarcity bounds', async () => {
+  const { climates, rankCrops, climateSuitability, scarcityMultiplier } = await import('./market.ts')
+  const { catalog } = await import('./crops.ts')
+  const arid = climates.find(c => c.id === 'arid')
+  const cool = climates.find(c => c.id === 'cool')
+  const ranking = rankCrops(catalog, arid, 0.6)
+  assert.equal(ranking.length, catalog.length)
+  assert.ok(ranking[0].score >= ranking[ranking.length - 1].score)
+  for (const row of ranking) {
+    assert.ok(row.suitability >= 0 && row.suitability <= 1)
+    assert.ok(row.scarcity > 0)
+  }
+  assert.ok(scarcityMultiplier(arid, 1) > scarcityMultiplier(arid, 0))
+  assert.ok(climateSuitability(catalog.find(c => c.id === 'spinach'), cool) >= climateSuitability(catalog.find(c => c.id === 'spinach'), arid) - 0.5)
+})
