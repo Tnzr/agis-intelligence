@@ -1,7 +1,7 @@
 # AGIS: One-Pager
 
 **Bryan Garcia Rodriguez · Pioneer Innovations Collective LLC (Florida, USA)**
-**2026-11-26**
+**2026-12-12**
 
 ## What it is
 
@@ -42,6 +42,25 @@ regions where they are needed most.
 - IEEE SoutheastCon 2025 publication documents the AGIS framework
   ([doi:10.1109/SoutheastCon56624.2025.10971557](https://doi.org/10.1109/SoutheastCon56624.2025.10971557)).
 - No pilot deployments, no paying users, no field-measured results yet.
+
+## Vision beyond the pilot
+
+The long-term mission is human impact through open, locally repairable
+greenhouse infrastructure: less water and labor burden, stronger food
+sovereignty, a more sovereign local economy, and community control of the
+underlying technology and data. If adoption and consented data acquisition
+later exist, AGIS could explore localized, decentralized agricultural
+commodity-market intelligence: regional supply and demand, scarcity and
+import/shipping context, and modeled crop-profitability rankings. The hardware
+vision is ecosystem-independent and modular across ESP32, Arduino-class
+boards, Raspberry Pi, Jetson, existing greenhouse technologies, and
+low-cost repurposed computers running containerized services or a dedicated
+Linux hub.
+
+None of that exists today. There is no live data network, market, AI model,
+non-ESP32 port, operating-system image, or validated profitability prediction;
+the pilot remains the first evidence gate. Details and safeguards are in
+[vision-and-market-exploration.md](vision-and-market-exploration.md).
 
 ## What funding would do
 

@@ -1,6 +1,6 @@
 # AGIS Risks and Open Questions
 
-**Bryan Garcia Rodriguez · Pioneer Innovations Collective LLC · 2026-11-26**
+**Bryan Garcia Rodriguez · Pioneer Innovations Collective LLC · 2026-12-12**
 
 What a diligence reviewer will ask, answered honestly.
 
@@ -48,6 +48,42 @@ What a diligence reviewer will ask, answered honestly.
 - **Open-source strategy vs. defensibility.** Competitors can copy the
   design; the moat is the deployed reference, the partner network, and
   published measurements, not secrecy.
+
+## Future-track risks: market intelligence, data, and platform
+
+These risks concern the unscheduled vision in `vision-and-market-exploration.md`;
+none of the underlying features exists today.
+
+- **Bad planting advice and livelihood harm.** Unvalidated crop-profitability
+  rankings could cause over-planting, crop loss, or financial harm. Mitigation:
+  publish uncertainty and methodology, avoid live advice in early prototypes,
+  use human agronomic review, and evaluate against historical data before any
+  grower-facing output.
+- **Consent and data governance.** Operational telemetry is not automatically
+  consent for aggregation, research, or market analysis. Granular opt-in,
+  withdrawal, retention limits, local ownership options, and grower
+  representation are prerequisites, not optional additions.
+- **Re-identification.** Regional agricultural data can identify small farms or
+  cooperatives even after aggregation. Minimum cohort sizes, suppression rules,
+  access control, and privacy review are needed.
+- **Buyer coordination and coordinated over-planting.** Public profitability
+  signals can be gamed or can synchronize planting decisions enough to collapse
+  prices. Market-design review is required before publication, not after.
+- **Exclusion of low-connectivity growers.** A hub, web app, or data market can
+  favor connected and better-resourced users. Offline-first design, shared
+  access, local languages, and inclusion testing are unresolved requirements.
+- **Hub/OS security and maintenance.** Containerized services or Linux images
+  on repurposed computers create patching, backup, physical-security, support,
+  and abandonment burdens. No update or recovery design has been validated.
+- **Hardware fragmentation.** ESP32, Arduino-class boards, Raspberry Pi,
+  Jetson, and third-party greenhouse equipment have different capabilities and
+  failure modes. A compatibility matrix and repeatable validation process do
+  not exist.
+- **Regulatory and agricultural-advice uncertainty.** Crop ranking,
+  market-intelligence, or any future transaction layer may trigger agricultural
+  advice, commodity, competition, data-protection, consumer-protection, or
+  financial-regulation questions depending on jurisdiction. Legal review is
+  required before user-facing release.
 
 ## Questions open to funders/partners
 

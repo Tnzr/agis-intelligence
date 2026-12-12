@@ -1,6 +1,6 @@
 # AGIS Evidence and Impact Notes
 
-**Bryan Garcia Rodriguez · Pioneer Innovations Collective LLC · 2026-11-26**
+**Bryan Garcia Rodriguez · Pioneer Innovations Collective LLC · 2026-12-12**
 
 ## 1. What the evidence shows, and what it does not
 
@@ -51,7 +51,31 @@ it identifies problems and estimates ranges rather than claiming causal
 impact. Pilot variability and attrition data would inform a powered
 follow-on study if the results warrant one.
 
-## 5. Claim hygiene
+## 5. Mission, sovereignty, and community-impact hypotheses
+
+This section states intended outcomes only. No impact has been measured.
+
+- **Human impact.** AGIS is intended to reduce water, labor, and information
+  burdens in protected growing. Evidence that could confirm the hypothesis:
+  consented crop-cycle measurements of water per marketable kilogram, operator
+  time, uptime, yield, and net margin. Evidence that could falsify it: no
+  practical use, worse outcomes, maintenance burden exceeding benefit, or harm.
+- **Food sovereignty and sovereign economy.** The long-term vision is local
+  infrastructure that helps communities understand production, scarcity, import
+  dependence, and regional crop economics rather than depending entirely on
+  opaque external systems. This is an institutional and market hypothesis, not
+  an AGIS result; it would require evidence of local ownership, continued use,
+  and better decisions.
+- **Community empowerment.** Open firmware, open hardware, local technicians,
+  training, and community-controlled data are intended to keep adaptation and
+  repair capacity local. Adoption and maintenance records, not intentions,
+  would test that claim.
+- **Fairness and anti-exclusion.** Future data or market features must not
+  require continuous connectivity, expensive devices, data sharing unrelated to
+  control, or technical literacy that excludes low-resource growers. Inclusion
+  must be tested directly.
+
+## 6. Claim hygiene
 
 Every external document in this data room marks modeled or proposed figures
 as such. Where the applications required a gap (operating country, measured

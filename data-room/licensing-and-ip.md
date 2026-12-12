@@ -1,6 +1,6 @@
 # AGIS Licensing and IP
 
-**Bryan Garcia Rodriguez · Pioneer Innovations Collective LLC · 2026-11-26**
+**Bryan Garcia Rodriguez · Pioneer Innovations Collective LLC · 2026-12-12**
 
 ## What is open, and under which license
 
@@ -29,6 +29,16 @@ obligations on adopters.
   revenue line (kit sales plus support) without locking the design.
 - **The hosted demo.** The deployed app's models and UI are Pioneer
   Innovations work product regardless of the firmware's license.
+
+## Future platform components
+
+The hardware-agnostic hub, container image, Linux operating-system image, and
+regional market-intelligence layer described in
+`vision-and-market-exploration.md` do not exist and have no separate license
+yet. If built, they should preserve the project's open posture, but any Linux
+or container distribution would require an inventory of upstream packages and
+compliance with their licenses. No commitment is made here to a specific OS
+license before the composition exists.
 
 ## Publication
 

@@ -1,6 +1,6 @@
 # AGIS Development Status and Roadmap
 
-**Bryan Garcia Rodriguez · Pioneer Innovations Collective LLC · 2026-11-26**
+**Bryan Garcia Rodriguez · Pioneer Innovations Collective LLC · 2026-12-12**
 
 ## 1. What exists today
 
@@ -53,7 +53,23 @@ take on faith.
   Collective LLC with a local partner; a dedicated nonprofit is deferred
   until a stable version exists.
 
-## 4. Milestones already shipped
+## 4. Long-horizon exploration tracks, explicitly unscheduled
+
+Bryan's long-term vision includes a hardware-agnostic open ecosystem (ESP32,
+Arduino-class boards, Raspberry Pi, Jetson, and existing greenhouse
+integrations), a greenhouse-local computing hub delivered as containers or a
+Linux image on repurposed computers, and eventually a localized,
+decentralized agricultural commodity-market intelligence layer for regional
+supply, demand, scarcity, import context, food sovereignty, and modeled
+crop-profitability ranking.
+
+These tracks are not part of the pilot roadmap and are not scheduled. They are
+gated behind hardware bench validation, pilot replication, adoption evidence,
+published consent and data governance, documented external price data, and
+separate security/regulatory review. The full gate table and design safeguards
+are in `vision-and-market-exploration.md`.
+
+## 5. Milestones already shipped
 
 - 2023-03: GreenPrints PCB and schematic designs published.
 - 2025: IEEE SoutheastCon paper on the AGIS research framework.
