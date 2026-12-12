@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentProps, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Activity, ArrowDown, ArrowUpRight, BookOpen, Calculator, CircleHelp, FlaskConical, Globe2, LayoutGrid, Mail, MapPin, Network, Plus, Search, Sprout } from 'lucide-react'
+import { Activity, ArrowDown, ArrowUpRight, BookOpen, Calculator, CircleHelp, FlaskConical, Globe2, LayoutGrid, LineChart, Mail, MapPin, Network, Plug, Plus, Search, Sprout } from 'lucide-react'
 import { CoverageStats, number } from './CoverageStats.tsx'
 import { Pilot, contact } from './Pilot.tsx'
 import { WeatherPanel } from './WeatherPanel.tsx'
@@ -18,6 +18,8 @@ const NetworkView = lazy(() => import('./Impact.tsx').then(module => ({ default:
 const LearnView = lazy(() => import('./Learn.tsx').then(module => ({ default: module.LearnView })))
 const ProfitabilityView = lazy(() => import('./Profitability.tsx').then(module => ({ default: module.ProfitabilityView })))
 const PrototypesView = lazy(() => import('./Prototypes.tsx').then(module => ({ default: module.PrototypesView })))
+const MarketView = lazy(() => import('./Market.tsx').then(module => ({ default: module.MarketView })))
+const DevicesView = lazy(() => import('./Devices.tsx').then(module => ({ default: module.DevicesView })))
 const firmware = 'https://github.com/Tnzr/AGIS'
 
 const tabs = [
@@ -27,6 +29,8 @@ const tabs = [
   { id: 'impact', text: 'Impact', icon: Sprout },
   { id: 'profitability', text: 'Profitability', icon: Calculator },
   { id: 'learn', text: 'Learn', icon: BookOpen },
+  { id: 'market', text: 'Market', icon: LineChart },
+  { id: 'devices', text: 'Devices', icon: Plug },
   { id: 'prototypes', text: 'Prototypes', icon: FlaskConical },
 ] as const
 type Tab = typeof tabs[number]['id']
@@ -198,7 +202,7 @@ function App() {
         </section>
         <Pilot />
       </> : <Suspense fallback={<p className="view-loading" role="status">Loading view…</p>}>
-        {tab === 'telemetry' ? <NodeView /> : tab === 'network' ? <NetworkView /> : tab === 'learn' ? <LearnView /> : tab === 'profitability' ? <ProfitabilityView geometry={profitabilityGeometry} setGeometry={setProfitabilityGeometry} costs={profitabilityCosts} setCosts={setProfitabilityCosts} crops={profitabilityCrops} setCrops={setProfitabilityCrops} /> : tab === 'prototypes' ? <PrototypesView /> : <><ImpactView units={units} /><Pilot /></>}
+        {tab === 'telemetry' ? <NodeView /> : tab === 'network' ? <NetworkView /> : tab === 'learn' ? <LearnView /> : tab === 'profitability' ? <ProfitabilityView geometry={profitabilityGeometry} setGeometry={setProfitabilityGeometry} costs={profitabilityCosts} setCosts={setProfitabilityCosts} crops={profitabilityCrops} setCrops={setProfitabilityCrops} /> : tab === 'market' ? <MarketView /> : tab === 'devices' ? <DevicesView /> : tab === 'prototypes' ? <PrototypesView /> : <><ImpactView units={units} /><Pilot /></>}
       </Suspense>}
     </main>
     <footer><div className="shell footer-shell"><span>Open-source · <a href={firmware} target="_blank" rel="noopener noreferrer">github.com/Tnzr/AGIS</a></span><div className="footer-links"><a href="https://pioneerinnovations.org" target="_blank" rel="noopener noreferrer">Pioneer Innovations Collective <ArrowUpRight size={14} /></a><a href={contact}>Contact us <Mail size={14} /></a></div></div></footer>
