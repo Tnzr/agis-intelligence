@@ -68,8 +68,8 @@ A staged field pilot in a WFP-operating country in Latin America or the
 Caribbean: confirm a partner and site, finish a hardware-tested controller,
 run a crop-cycle comparison against current irrigation practice, and publish
 build and maintenance guidance. Metrics: liters per kilogram of marketable
-produce, operator time, uptime, and grower net margin. Eight candidate partners
-are shortlisted; none have been contacted.
+produce, operator time, uptime, and grower net margin. Candidate partners are
+being evaluated; none have been contacted.
 
 ## The ask
 

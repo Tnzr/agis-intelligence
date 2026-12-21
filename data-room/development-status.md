@@ -21,9 +21,9 @@ take on faith.
 1. **Hardware bench validation.** Flash the firmware on an ESP32 DevKit, run
    the integrated loop against a real pump, fan, DHT, and flow meter. Measure
    uptime, flow accuracy, and failure behavior. Output: bench test report.
-2. **Pilot partner and site.** Approach the shortlist
-   (`pilot-partner-shortlist.md`), confirm one organization, site, grower
-   group, and crop. Output: signed letter of intent or equivalent.
+2. **Pilot partner and site.** Approach candidate organizations, confirm one
+   organization, site, grower group, and crop. Output: signed letter of intent
+   or equivalent.
 3. **Local BOM and installation cost.** Price the minimal configuration in
    the pilot country: landed components, assembly, install labor, spares.
    Output: costed BOM per installed retrofit.
