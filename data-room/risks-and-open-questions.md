@@ -33,7 +33,7 @@ What a diligence reviewer will ask, answered honestly.
 ## Program
 
 - **No pilot partner.** The gating dependency for both UN applications and
-  the pilot itself. Shortlist is ready; outreach is the next action.
+  the pilot itself. Candidate evaluation is ready; outreach is the next action.
 - **WFP form requires current WFP-country operations.** A signed
   implementing-partner arrangement is the qualifying path; a US-only entity
   does not qualify on its own.
@@ -91,5 +91,4 @@ none of the underlying features exists today.
   margin, or adoption/continued-use?
 - Is a process evaluation acceptable at Stage 1 scale, or is a powered
   comparison expected?
-- What partner type is preferred: university (Zamorano, La Molina), public
-  institute (AGROSAVIA, INIAP, IDIAF, CARDI), or NGO (Vivamos Mejor, IICA)?
+- What partner type is preferred: university, public institute, or NGO?

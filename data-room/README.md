@@ -16,7 +16,6 @@ results AGIS does not have.
 | [technical-whitepaper.md](technical-whitepaper.md) | Firmware, hardware, telemetry, and the intelligence demo: architecture, verification status, licensing |
 | [development-status.md](development-status.md) | What exists, what is verified, what is not, and the roadmap to a hardware-tested pilot |
 | [evidence-and-impact.md](evidence-and-impact.md) | Third-party evidence for the approach and the outcomes a pilot would measure |
-| [pilot-partner-shortlist.md](pilot-partner-shortlist.md) | Eight candidate pilot partners in WFP-operating countries; none contacted yet |
 | [funding-pipeline.md](funding-pipeline.md) | Grant and crowdfunding path: WFP Innovation Accelerator, DIV Fund, SBIR, open-hardware crowdfunding |
 | [licensing-and-ip.md](licensing-and-ip.md) | MIT software, CERN-OHL-P-2.0 hardware, and what openness means for a partner or funder |
 | [risks-and-open-questions.md](risks-and-open-questions.md) | Known gaps a diligence reviewer will ask about, stated plainly |
@@ -35,7 +34,7 @@ results AGIS does not have.
 
 ## Evidence boundaries
 
-- No pilot organization has been contacted. The shortlist is a shortlist only.
+- No pilot organization has been contacted. Candidate evaluation is maintained outside this public data room.
 - Every demo output is modeled, not field-measured.
 - Firmware is build- and simulation-verified only; it has not run on hardware.
 - There is no priced bill of materials. The repository's historical parts sheet

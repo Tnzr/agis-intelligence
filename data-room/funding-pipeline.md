@@ -15,7 +15,7 @@ open-hardware crowdfunding, per the Pioneer Innovations funding roadmap
 | NSF SBIR (NSF 26-510) | Phase I ~$275k–$305k; Project Pitch rolling | Open | Full proposal deadline March 4, 2027; SAM.gov registration needed for the full proposal, not the pitch. |
 | USDA NIFA SBIR Phase I | $125k–$175k (+ $6.5k TABA) | Watching | Expected to open ~July 2027, due ~October 2027; AgTech fit. |
 | Open-hardware crowdfunding (Crowd Supply / Kickstarter) | $15k–$50k controller-kit pre-orders (roadmap estimate) | Watching | Needs a hardware-tested unit and the kit priced from a real BOM. |
-| UNICEF Venture Fund | Up to $100k equity-free + mentorship | Deferred | Requires registration in a UNICEF programme country; only reachable via a local partner entity (see pilot-partner-shortlist.md). |
+| UNICEF Venture Fund | Up to $100k equity-free + mentorship | Deferred | Requires registration in a UNICEF programme country; only reachable via a local partner entity. |
 
 ## Why the applications are held
 
@@ -28,7 +28,7 @@ then submit.
 
 ## Prerequisites in progress or pending
 
-- **Pilot partner**: shortlist ready (`pilot-partner-shortlist.md`); no
+- **Pilot partner**: candidate organizations have been identified; no
   contact made yet.
 - **Hardware test**: firmware must run on a real ESP32, pump, fan, and flow
   meter before any field claim.
